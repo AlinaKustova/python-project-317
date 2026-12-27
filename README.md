@@ -1,38 +1,64 @@
 # Анализатор страниц на FastAPI
 
-[![hexlet-check](https://github.com/AlinaKustova/python-project-317/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/AlinaKustova/python-project-317/actions)
+[![hexlet-check](https://github.com/AlinaKustova/python-project-317/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/AlinaKustova/python-project-317/actions/workflows/hexlet-check.yml)
+[![Lint](https://github.com/AlinaKustova/python-project-317/actions/workflows/lint.yml/badge.svg)](https://github.com/AlinaKustova/python-project-317/actions/workflows/lint.yml)
 
-Создадите полноценное веб-приложение, которое выполняет запросы по сети и сохраняет данные в базу. Настроите CI и выполните деплой.
+Page Analyzer - веб-приложение на FastAPI, которое проверяет указанные страницы на SEO-пригодность и сохраняет результаты проверок в базе данных.
+
+Ссылка на приложение: <!-- ССЫЛКА RENDER.COM ПОСЛЕ ДЕПЛОЯ -->
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/python
-Как это должно работать: https://files.hexlet.app/a/vfyo3a
 
 ## Стек
 
-- Python
+- Python 3.14
+- FastAPI
+- SQLModel, SQLAlchemy, Alembic
+- PostgreSQL, asyncpg
+- Jinja2, Tailwind CSS
+- httpx, BeautifulSoup4
+- uv, ruff, pytest
+- Docker, Render.com
 
-## Установка
+## Переменные окружения
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Для работы приложению нужны переменные окружения:
+
+- `DATABASE_URL` — строка подключения к PostgreSQL (например, `postgresql+asyncpg://user:password@localhost:5432/page_analyzer`);
+- `SECRET_KEY` — секретный ключ для сессий и флеш-сообщений.
+
+Пример лежит в файле `.env.example`. Для локального запуска скопируйте его в `.env` и заполните значения:
+
+```bash
+cp .env.example .env
+```
+
+## Установка и запуск
 
 ```bash
 git clone https://github.com/AlinaKustova/python-project-317.git
 cd python-project-317
+uv sync
+cp .env.example .env
+make dev
 ```
 
-## Использование
+## Команды
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+- `make install` / `uv sync` — установка зависимостей
+- `make dev` / `uv run fastapi dev --port 8000` — запуск в dev-режиме
+- `make start` / `uv run fastapi run --port 8000 --workers 4` — production-запуск
+- `make render-start` — запуск на Render (1 воркер)
+- `make lint` / `uv run ruff check .` — линтер
+- `make test` / `uv run pytest -vv` — тесты
 
----
+## Деплой
+
+Деплой на [render.com](https://render.com/) через `Dockerfile` (`make build` и `make render-start`). В настройках сервиса задаются `SECRET_KEY` и `DATABASE_URL`.
 
 <details>
 <summary>Автоматические тесты Хекслета</summary>
 
-Тесты запускаются на каждый коммит. За запуск отвечает файл `.github/workflows/hexlet-check.yml` — не удаляйте и не переименовывайте ни его, ни репозиторий.
+Запускаются на каждый коммит через `.github/workflows/hexlet-check.yml`.
 
 </details>
-
-## О Хекслете
-
-[Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
