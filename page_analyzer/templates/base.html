@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="{{ url_for('static', path='css/main.css') }}" rel="stylesheet" />
+        <title>{% block title %}Анализатор страниц{% endblock %}</title>
+    </head>
+    <body class="min-h-screen bg-white font-sans text-gray-800">
+        <div class="mx-auto max-w-4xl px-4 py-6">
+            {% if messages %}
+                {% for message in messages %}
+                    <div role="alert" class="rounded border p-3 mb-4">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </body>
+</html>
