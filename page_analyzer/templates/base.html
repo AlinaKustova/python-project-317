@@ -10,7 +10,16 @@
         <div class="mx-auto max-w-4xl px-4 py-6">
             {% if messages %}
                 {% for message in messages %}
-                    <div role="alert" class="rounded border p-3 mb-4">{{ message }}</div>
+                    <div
+                        role="alert"
+                        class="rounded border p-3 mb-4
+                        {% if message.category == 'success' %}bg-emerald-100 border-emerald-300 text-emerald-900
+                        {% elif message.category == 'error' %}bg-rose-100 border-rose-300 text-rose-800
+                        {% else %}bg-blue-100 border-blue-300 text-blue-800
+                        {% endif %}"
+                    >
+                        {{ message.text }}
+                    </div>
                 {% endfor %}
             {% endif %}
             {% block content %}{% endblock %}

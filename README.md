@@ -40,6 +40,7 @@ git clone https://github.com/AlinaKustova/python-project-317.git
 cd python-project-317
 uv sync
 cp .env.example .env
+make setup
 make dev
 ```
 
@@ -51,6 +52,10 @@ make dev
 - `make render-start` — запуск на Render (1 воркер)
 - `make lint` / `uv run ruff check .` — линтер
 - `make test` / `uv run pytest -vv` — тесты
+- `make setup` - установка зависимостей, сборка стилей и применение миграций
+- `make build-css` / `npm run build:css` - сборка Tailwind CSS
+- `make migrate` / `uv run alembic upgrade head` - применение миграций Alembic
+- `make reset-db` - откат и повторное применение миграций
 
 ## Деплой
 

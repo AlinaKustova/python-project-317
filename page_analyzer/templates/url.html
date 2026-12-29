@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="text-4xl mb-6" data-test="url">Сайт: {{ url.name }}</h1>
+    <table class="w-full border border-gray-300 text-left whitespace-nowrap">
+      <thead>
+        <tr>
+            <th class="border border-gray-300 px-3 py-2">ID</th>
+            <th class="border border-gray-300 px-3 py-2">Имя</th>
+            <th class="border border-gray-300 px-3 py-2">Дата создания</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hover:bg-gray-50">
+            <td class="border border-gray-300 px-3 py-2">{{ url.id }}</td>
+            <td class="border border-gray-300 px-3 py-2">{{ url.name }}</td>
+            <td class="border border-gray-300 px-3 py-2">{{ url.created_at.strftime('%Y-%m-%d') }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="text-2xl mt-8">Проверки</h2>
+    <button type="button" class="bg-blue-600 text-white rounded px-4 py-2 hover:bg-blue-700 mb-4">Запустить проверку</button>
+
+    <table class="w-full border border-gray-300 text-left whitespace-nowrap">
+      <thead>
+        <tr>
+            <th class="border border-gray-300 px-3 py-2">ID</th>
+            <th class="border border-gray-300 px-3 py-2">Код ответа</th>
+            <th class="border border-gray-300 px-3 py-2">h1</th>
+            <th class="border border-gray-300 px-3 py-2">title</th>
+            <th class="border border-gray-300 px-3 py-2">description</th>
+            <th class="border border-gray-300 px-3 py-2">Дата создания</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for check in checks %}
+        <tr class="hover:bg-gray-50">
+            <td class="border border-gray-300 px-3 py-2">{{ check.id }}</td>
+            <td class="border border-gray-300 px-3 py-2">{{ check.status_code }}</td>
+            <td class="border border-gray-300 px-3 py-2">{{ check.h1 }}</td>
+            <td class="border border-gray-300 px-3 py-2">{{ check.title }}</td>
+            <td class="border border-gray-300 px-3 py-2">{{ check.description }}</td>
+            <td class="border border-gray-300 px-3 py-2">{{ check.created_at.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+{% endblock %}
